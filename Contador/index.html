@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Contador</title>
+<style>
+  body {
+    font-family: Arial;
+    text-align: center;
+  }
+
+  .mensagem {
+    color: red;
+  }
+</style>
+</head>
+<body>
+
+<h2>Contador</h2>
+
+<p id="valorAtual">0</p>
+<p id="aviso" class="mensagem"></p>
+
+<button onclick="aumentar()">+1</button>
+<button onclick="diminuir()">-1</button>
+
+<script>
+let contador = 0;
+
+function atualizar() {
+  document.getElementById("valorAtual").innerText = contador;
+}
+
+function aumentar() {
+  if (contador < 10) {
+    contador++;
+    limparAviso();
+  } else {
+    mostrarAviso("Limite atingido!");
+  }
+  atualizar();
+}
+
+function diminuir() {
+  if (contador > 0) {
+    contador--;
+    limparAviso();
+  } else {
+    mostrarAviso("Limite atingido!");
+  }
+  atualizar();
+}
+
+function mostrarAviso(texto) {
+  document.getElementById("aviso").innerText = texto;
+}
+
+function limparAviso() {
+  document.getElementById("aviso").innerText = "";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Temperatura</title>
+</head>
+<body>
+
+<h2>Conversor °C → °F</h2>
+
+<input type="number" id="entradaTemp" placeholder="Digite a temperatura">
+<p id="saidaTemp"></p>
+
+<script>
+const campo = document.getElementById("entradaTemp");
+const resultado = document.getElementById("saidaTemp");
+
+campo.addEventListener("input", atualizarTemperatura);
+
+function atualizarTemperatura() {
+  const valor = campo.value;
+
+  if (valor === "") {
+    resultado.innerText = "";
+    document.body.style.background = "";
+    return;
+  }
+
+  const celsius = Number(valor);
+  const fahrenheit = (celsius * 9/5) + 32;
+
+  resultado.innerText = `${fahrenheit.toFixed(1)} °F`;
+
+  if (celsius > 30) {
+    document.body.style.background = "#ffdddd";
+  } else if (celsius < 15) {
+    document.body.style.background = "#ddeeff";
+  } else {
+    document.body.style.background = "#ffffff";
+  }
+}
+</script>
+
+</body>
+</html>

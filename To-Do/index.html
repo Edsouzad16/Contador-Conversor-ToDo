@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Lista</title>
+<style>
+  .destaque {
+    font-weight: bold;
+  }
+
+  .erro {
+    color: red;
+  }
+</style>
+</head>
+<body>
+
+<h2>Lista de Tarefas</h2>
+
+<input type="text" id="campoTarefa" placeholder="Digite uma tarefa">
+<button onclick="adicionarTarefa()">Adicionar</button>
+
+<p id="mensagemErro" class="erro"></p>
+
+<ul id="listaTarefas"></ul>
+
+<script>
+function adicionarTarefa() {
+  const input = document.getElementById("campoTarefa");
+  const texto = input.value.trim();
+  const mensagem = document.getElementById("mensagemErro");
+
+  if (texto === "") {
+    mensagem.innerText = "Digite uma tarefa!";
+    return;
+  }
+
+  mensagem.innerText = "";
+
+  const item = document.createElement("li");
+  item.innerText = texto;
+
+  if (texto.toLowerCase() === "estudar") {
+    item.classList.add("destaque");
+  }
+
+  document.getElementById("listaTarefas").appendChild(item);
+
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
